@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LCC-chan</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>LCC<span>-chan</span></h1>
+    <p>El foro de la comunidad</p>
+  </header>
+
+  <main>
+    <p id="mensaje"></p>
+
+    <section id="vista-subforos">
+      <details class="panel">
+        <summary>➕ Crear subforo</summary>
+        <input id="nuevo-nombre" placeholder="nombre-sin-espacios" maxlength="40">
+        <input id="nuevo-desc" placeholder="Descripción" maxlength="300">
+        <button id="btn-crear">Crear</button>
+      </details>
+
+      <div class="controles">
+        <label>Ordenar por
+          <select id="orden-campo">
+            <option value="lastActivity">Última actividad</option>
+            <option value="postCount">Número de posts</option>
+          </select>
+        </label>
+        <select id="orden-dir">
+          <option value="desc">Mayor a menor</option>
+          <option value="asc">Menor a mayor</option>
+        </select>
+      </div>
+
+      <div id="lista-subforos">Cargando...</div>
+
+      <div class="paginacion">
+        <button id="btn-anterior">← Anterior</button>
+        <span id="info-pagina"></span>
+        <button id="btn-siguiente">Siguiente →</button>
+      </div>
+    </section>
+
+    <section id="vista-posts" hidden>
+      <button id="btn-volver" class="secundario">← Volver a subforos</button>
+      <h2 id="titulo-subforo"></h2>
+      <p id="desc-subforo"></p>
+
+      <details class="panel">
+        <summary>✏️ Crear post</summary>
+        <input id="post-autor" placeholder="Tu nombre" maxlength="50">
+        <input id="post-titulo" placeholder="Título" maxlength="150">
+        <textarea id="post-contenido" placeholder="Contenido" maxlength="5000"></textarea>
+        <input id="post-imagen" placeholder="URL de imagen (opcional)">
+        <button id="btn-crear-post">Publicar</button>
+      </details>
+
+      <div class="controles">
+        <label>Ordenar por
+          <select id="posts-orden-campo">
+            <option value="date">Fecha</option>
+            <option value="likes">Likes</option>
+            <option value="dislikes">Dislikes</option>
+            <option value="author">Autor</option>
+            <option value="contentLength">Longitud del contenido</option>
+          </select>
+        </label>
+        <select id="posts-orden-dir">
+          <option value="desc">Mayor a menor</option>
+          <option value="asc">Menor a mayor</option>
+        </select>
+      </div>
+
+      <div class="controles">
+        <label>Desde <input type="date" id="filtro-desde"></label>
+        <label>Hasta <input type="date" id="filtro-hasta"></label>
+        <label>Imagen
+          <select id="filtro-imagen">
+            <option value="">Todos</option>
+            <option value="true">Solo con imagen</option>
+            <option value="false">Solo sin imagen</option>
+          </select>
+        </label>
+        <button id="btn-filtrar">Filtrar</button>
+        <button id="btn-limpiar" class="secundario">Limpiar</button>
+      </div>
+
+      <div id="lista-posts"></div>
+
+      <div class="paginacion">
+        <button id="posts-anterior">← Anterior</button>
+        <span id="posts-info-pagina"></span>
+        <button id="posts-siguiente">Siguiente →</button>
+      </div>
+    </section>
+
+    <section id="vista-detalle" hidden>
+      <button id="btn-volver-posts" class="secundario">← Volver a posts</button>
+      <div id="detalle-post"></div>
+
+      <h3 class="titulo-seccion">💬 Comentarios</h3>
+      <div id="lista-comentarios"></div>
+
+      <div class="panel">
+        <input id="comentario-autor" placeholder="Tu nombre" maxlength="50">
+        <textarea id="comentario-contenido" placeholder="Escribe un comentario" maxlength="1500"></textarea>
+        <button id="btn-comentar">Comentar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/posts.js"></script>
+</body>
+</html>
