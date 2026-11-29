@@ -1,0 +1,318 @@
+/* ---------- Colores y base ---------- */
+:root {
+  --fondo: #0d0f14;
+  --tarjeta: #171a21;
+  --tarjeta-alta: #1e222b;
+  --borde: #2a2f3a;
+  --texto: #e8eaf0;
+  --texto-suave: #98a1b3;
+  --acento: #ff6b35;
+  --acento-2: #ff3d81;
+  --peligro: #d64545;
+  --radio: 14px;
+  --sombra: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 107, 53, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(255, 61, 129, 0.10), transparent 40%),
+    var(--fondo);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+section[hidden] {
+  display: none;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  padding: 28px 16px 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--borde);
+  background: rgba(23, 26, 33, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+}
+
+.encabezado h1 span {
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.encabezado p {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+/* ---------- Títulos y textos ---------- */
+h2 {
+  margin: 18px 0 4px;
+  font-size: 1.6rem;
+}
+
+h3 {
+  margin: 0 0 6px;
+}
+
+small {
+  color: var(--texto-suave);
+}
+
+.titulo-seccion {
+  margin: 28px 0 12px;
+  font-size: 1.2rem;
+}
+
+#desc-subforo {
+  margin: 0 0 16px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Mensajes (siempre visibles arriba) ---------- */
+#mensaje {
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  margin: 0 0 14px;
+  padding: 11px 16px;
+  background: var(--tarjeta-alta);
+  border: 1px solid var(--acento);
+  border-left-width: 5px;
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+}
+
+#mensaje:empty {
+  display: none;
+}
+
+/* ---------- Formularios ---------- */
+input,
+textarea,
+select {
+  padding: 10px 12px;
+  background: var(--tarjeta-alta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+}
+
+input:not([type]),
+textarea {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ---------- Paneles plegables ---------- */
+.panel {
+  margin: 14px 0;
+  padding: 16px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] > summary {
+  margin-bottom: 14px;
+  color: var(--acento);
+}
+
+/* ---------- Botones ---------- */
+button {
+  padding: 9px 16px;
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s;
+}
+
+button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: var(--tarjeta-alta);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+button.secundario,
+.subforo button:first-of-type,
+.acciones button:nth-child(3) {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+button.secundario:hover,
+.subforo button:first-of-type:hover,
+.acciones button:nth-child(3):hover {
+  border-color: var(--acento);
+}
+
+.acciones button:last-child {
+  background: var(--peligro);
+}
+
+/* ---------- Filas de controles y paginación ---------- */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: var(--texto-suave);
+}
+
+.controles label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--texto-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+/* ---------- Tarjetas ---------- */
+.subforo,
+.post,
+.comentario {
+  margin-bottom: 14px;
+  padding: 18px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.subforo:hover,
+.post:hover {
+  border-color: var(--acento);
+  transform: translateY(-2px);
+}
+
+.subforo h3 {
+  color: var(--acento);
+  font-size: 1.2rem;
+}
+
+.subforo p,
+.post p,
+.comentario p {
+  margin: 6px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.subforo button,
+.post button {
+  margin: 10px 8px 0 0;
+}
+
+.post h3 {
+  font-size: 1.15rem;
+}
+
+.comentario {
+  margin-left: 14px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--acento);
+}
+
+.comentario strong {
+  color: var(--acento);
+}
+
+.imagen-post {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .encabezado h1 {
+    font-size: 1.9rem;
+  }
+
+  .controles input,
+  .controles select {
+    width: 100%;
+  }
+
+  .controles label {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
